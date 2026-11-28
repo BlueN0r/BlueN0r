@@ -1,24 +1,25 @@
-<!--
-  BlueN0r — github.com/BlueN0r
-  Offensive security researcher · Busan, KR · bluen0r.com
-  Hand-kept. If a number below is stale, it's because a maintainer shipped a fix faster than I edited this file.
--->
+<!-- BlueN0r — offensive security researcher · Busan, KR · bluen0r.com -->
 
-### `BlueN0r`
+# `BlueN0r`
 
-Penetration tester out of **Busan, Korea**. By day I test real services; the rest of
-the time I read other people's source code until something makes me stop and go
-*"...wait, should that be allowed?"*
+**Offensive security researcher / penetration tester — Busan, Korea.**
 
-Everything below started as one of those moments — then a throwaway lab, a minimal
-proof, and a quiet report to the maintainer. I'd rather ship one bug that's real and
-fixed than ten that are loud and wrong.
+By day I test real services. The rest of the time I read other people's source
+code until something makes me stop and go *"…wait, should that be allowed?"*
 
-&nbsp;&nbsp;&nbsp;↳ write-ups and the long versions live at **[bluen0r.com](https://bluen0r.com)**
+Most of what's below started as one of those moments — then a throwaway lab, a
+minimal proof, and a quiet report to the maintainer. I'd rather ship one bug
+that's real and fixed than ten that are loud and wrong.
+
+<p>
+  <a href="https://bluen0r.com"><img src="https://img.shields.io/badge/blog-bluen0r.com-4596F5?style=flat-square&labelColor=0E1018" alt="Blog"></a>
+  <a href="https://github.com/advisories?query=credit%3ABlueN0r"><img src="https://img.shields.io/badge/advisories-credit%3ABlueN0r-4596F5?style=flat-square&labelColor=0E1018" alt="Credited advisories"></a>
+  <img src="https://img.shields.io/badge/HTB-CPTS%20·%20CWES-4596F5?style=flat-square&labelColor=0E1018" alt="HTB CPTS / CWES">
+</p>
 
 ---
 
-### Coordinated disclosure ledger
+## Security advisories
 
 **11 advisories · 8 projects · npm, Go, self-hosted apps** — reported privately, patched with the maintainer, listed once there's a fix.
 
@@ -40,47 +41,53 @@ fixed than ten that are loud and wrong.
 
 ---
 
-### How I actually work
+## What I test
 
-Not a methodology poster — just the rules I don't break, because they're the ones that keep a finding honest:
+| | |
+|:--|:--|
+| **Web & API** | authz & access-control · IDOR · multi-tenant isolation · OAuth/OIDC/SSO · session & JWT · SSRF · injection · business logic |
+| **Active Directory** | enumeration & attack paths · Kerberoast / AS-REP · ACL & delegation abuse · lateral movement · privesc |
+| **Mobile** | Android assessment · Frida instrumentation · SSL-pinning & root-detection bypass · local storage / IPC |
+| **Reverse eng. & research** | open-source auditing (npm · Go · Python) · static analysis · PoC dev · coordinated disclosure |
 
-- **No one's live instance. Ever.** Every bug is reproduced in an isolated, loopback-only lab built from the official, **digest-pinned** release — the same bytes a user runs.
-- **It isn't real until it's 3-for-3** — with negative controls that prove the *intended* path is denied (a `403` next to my `204` is the whole argument).
-- **Prior art before PoC.** Re-discovering a known bug wastes a maintainer's afternoon; I search OSV/GHSA/NVD and the issue tracker first.
-- **Private first.** GHSA report → fix with the maintainer → public only once there's a patch. I don't name-drop unfixed bugs.
-
-The boring parts are the point. Access-control and authorization bugs look obvious in
-the writeup and are invisible in review — the only thing separating "real" from
-"embarrassing" is the lab and the controls.
-
----
-
-### What I test
-
-```
-web / api     authz & access-control · IDOR · multi-tenant isolation · OAuth/OIDC/SSO · SSRF · injection · business logic
-active dir    enumeration & attack paths · Kerberoast / AS-REP · ACL & delegation abuse · lateral movement · privesc
-mobile        android assessment · Frida instrumentation · pinning & root-detection bypass · local storage / IPC
-re & research open-source auditing (npm · Go · Python) · static analysis · PoC dev · coordinated disclosure
-```
-
-**Tools I reach for first** — Burp Suite · ffuf · custom Python · IDA · Ghidra · radare2 · Frida · Wireshark · nmap · mitmproxy · netexec · Kali · Docker
+The boring parts are the point. Access-control and authorization bugs look
+obvious in the writeup and are invisible in review — the only thing separating
+"real" from "embarrassing" is an isolated lab, a clean PoC, and a negative
+control (a `403` sitting next to my `204` is the whole argument).
 
 ---
 
-### Certifications
+## Certifications
 
 <a href="https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist">
-  <img src="https://static.hackthebox.com/academy/badges/htb-certified-penetration-testing-specialist.png" alt="HTB CPTS" width="128">
+  <img src="https://static.hackthebox.com/academy/badges/htb-certified-penetration-testing-specialist.png" alt="HTB CPTS" width="132">
 </a>
 &nbsp;&nbsp;
 <a href="https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist">
-  <img src="https://static.hackthebox.com/academy/badges/ae46a491c837f0765dc1972f7d61e9ca/logo.png" alt="HTB CWES" width="128">
+  <img src="https://static.hackthebox.com/academy/badges/ae46a491c837f0765dc1972f7d61e9ca/logo.png" alt="HTB CWES" width="132">
 </a>
 
-**CPTS** — full-scope internal/external pentest, AD attack chains, pivoting, reporting ·
-**CWES** — web exploitation, authn/authz bypass, injection, business-logic flaws
+**CPTS** — full-scope internal/external pentest, AD attack chains, pivoting, privilege escalation, professional reporting
+**CWES** — web exploitation, authn/authz bypass, injection classes, business-logic flaws
 
 ---
 
-<sub>`bluen0r@ops:~$` — find it · prove it · get it fixed · [bluen0r.com](https://bluen0r.com)</sub>
+## Tooling
+
+```
+web / api     Burp Suite · ffuf · Postman · mitmproxy · custom Python
+active dir    netexec · Kerberoast/AS-REP tooling · BloodHound · Impacket
+mobile        Frida · ADB · Android Studio · jadx
+reverse eng   IDA · Ghidra · radare2
+network       Wireshark · nmap
+platform      Kali · Docker · Windows Server / Active Directory
+languages     Python · Go · Bash · PowerShell
+```
+
+---
+
+## Writing
+
+Write-ups, research notes and the long versions of the advisories above live on **[bluen0r.com](https://bluen0r.com)**.
+
+<sub>`bluen0r@ops:~$` — find it · prove it · get it fixed</sub>
